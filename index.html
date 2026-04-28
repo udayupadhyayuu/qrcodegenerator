@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ultimate QR Code Generator</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://unpkg.com/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <h1>Ultimate QR Generator</h1>
+    </header>
+
+    <div class="app">
+      <!-- LEFT CONTROL PANEL -->
+
+      <aside class="sidebar">
+        <h3>Content Type</h3>
+
+        <select id="qrType">
+          <option value="url">Website</option>
+          <option value="text">Text</option>
+          <option value="wifi">WiFi</option>
+          <option value="email">Email</option>
+          <option value="phone">Phone</option>
+          <option value="sms">SMS</option>
+          <option value="vcard">Contact</option>
+        </select>
+
+        <div class="section">
+          <input id="qrData" placeholder="Enter content" />
+        </div>
+
+        <h3>Design</h3>
+
+        <label>QR Style</label>
+
+        <select id="qrStyle">
+          <option value="square">Square</option>
+          <option value="dots">Dots</option>
+          <option value="rounded">Rounded</option>
+          <option value="classy">Classy</option>
+          <option value="extra-rounded">Extra Rounded</option>
+        </select>
+
+        <label>Color</label>
+
+        <input type="color" id="qrColor" />
+
+        <label>Background</label>
+
+        <input type="color" id="qrBg" />
+
+        <label>Size</label>
+
+        <input type="range" id="qrSize" min="200" max="500" value="300" />
+
+        <label>Upload Logo</label>
+
+        <input type="file" id="logoUpload" />
+
+        <button id="generateBtn">Generate QR</button>
+
+        <button id="downloadBtn">Download PNG</button>
+      </aside>
+
+      <!-- PREVIEW PANEL -->
+
+      <main class="preview">
+        <div id="qrCanvas"></div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
