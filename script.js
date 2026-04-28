@@ -1,69 +1,130 @@
 const qr = new QRCodeStyling({
   width: 300,
   height: 300,
-
   data: "https://example.com",
-
+  image: "",
   dotsOptions: {
     color: "#000",
     type: "square",
   },
-
   backgroundOptions: {
     color: "#ffffff",
+  },
+  imageOptions: {
+    crossOrigin: "anonymous",
+    margin: 5,
   },
 });
 
 qr.append(document.getElementById("qrCanvas"));
 
-const generateBtn = document.getElementById("generateBtn");
-
-generateBtn.addEventListener("click", generateQR);
-
+/* =========================
+   GENERATE QR
+========================= */
 function generateQR() {
-  let data = document.getElementById("qrData").value;
+  const type = document.getElementById("qrType").value;
+  const rawData = document.getElementById("qrData").value;
 
-  let color = document.getElementById("qrColor").value;
+  if (!rawData) return;
 
-  let bg = document.getElementById("qrBg").value;
+  let data = "";
 
-  let style = document.getElementById("qrStyle").value;
+  switch (type) {
+    case "url":
+      data = rawData.startsWith("http") ? rawData : "https://" + rawData;
+      break;
 
-  let size = document.getElementById("qrSize").value;
+    case "text":
+      data = rawData;
+      break;
 
-  let logo = document.getElementById("logoUpload").files[0];
+    case "email":
+      data = `mailto:${rawData}`;
+      break;
 
-  let logoURL = "";
+    case "phone":
+      data = `tel:${rawData}`;
+      break;
 
-  if (logo) {
-    logoURL = URL.createObjectURL(logo);
+    case "sms":
+      data = `sms:${rawData}`;
+      break;
+
+    case "wifi":
+      let [ssid, password] = rawData.split(",");
+      data = `WIFI:T:WPA;S:${ssid};P:${password};;`;
+      break;
+
+    case "vcard":
+      data = `BEGIN:VCARD
+VERSION:3.0
+FN:${rawData}
+END:VCARD`;
+      break;
   }
+
+  const color = document.getElementById("qrColor").value;
+  const bg = document.getElementById("qrBg").value;
+  const style = document.getElementById("qrStyle").value;
+  const size = document.getElementById("qrSize").value;
+  const logoFile = document.getElementById("logoUpload").files[0];
+
+  const logoURL = logoFile ? URL.createObjectURL(logoFile) : "";
 
   qr.update({
     width: size,
-
     height: size,
-
     data: data,
-
     image: logoURL,
-
     dotsOptions: {
       color: color,
-
       type: style,
     },
-
     backgroundOptions: {
       color: bg,
     },
   });
 }
 
-document.getElementById("downloadBtn").onclick = function () {
+/* =========================
+   LIVE UPDATE
+========================= */
+document.querySelectorAll("input, select").forEach((el) => {
+  el.addEventListener("input", generateQR);
+});
+
+/* =========================
+   PLACEHOLDER SWITCH
+========================= */
+document.getElementById("qrType").addEventListener("change", function () {
+  const input = document.getElementById("qrData");
+
+  const placeholders = {
+    url: "Enter website URL",
+    text: "Enter text",
+    wifi: "SSID,PASSWORD",
+    email: "Enter email address",
+    phone: "Enter phone number",
+    sms: "Enter phone number",
+    vcard: "Enter full name",
+  };
+
+  input.placeholder = placeholders[this.value];
+});
+
+/* =========================
+   DOWNLOAD
+========================= */
+document.getElementById("downloadPng").onclick = () => {
   qr.download({
     name: "qr-code",
-
     extension: "png",
+  });
+};
+
+document.getElementById("downloadSvg").onclick = () => {
+  qr.download({
+    name: "qr-code",
+    extension: "svg",
   });
 };

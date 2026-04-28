@@ -17,11 +17,9 @@
     </header>
 
     <div class="app">
-      <!-- LEFT CONTROL PANEL -->
-
+      <!-- SIDEBAR -->
       <aside class="sidebar">
         <h3>Content Type</h3>
-
         <select id="qrType">
           <option value="url">Website</option>
           <option value="text">Text</option>
@@ -39,7 +37,6 @@
         <h3>Design</h3>
 
         <label>QR Style</label>
-
         <select id="qrStyle">
           <option value="square">Square</option>
           <option value="dots">Dots</option>
@@ -49,28 +46,22 @@
         </select>
 
         <label>Color</label>
-
-        <input type="color" id="qrColor" />
+        <input type="color" id="qrColor" value="#000000" />
 
         <label>Background</label>
-
-        <input type="color" id="qrBg" />
+        <input type="color" id="qrBg" value="#ffffff" />
 
         <label>Size</label>
-
         <input type="range" id="qrSize" min="200" max="500" value="300" />
 
         <label>Upload Logo</label>
-
         <input type="file" id="logoUpload" />
 
-        <button id="generateBtn">Generate QR</button>
-
-        <button id="downloadBtn">Download PNG</button>
+        <button id="downloadPng">Download PNG</button>
+        <button id="downloadSvg">Download SVG</button>
       </aside>
 
-      <!-- PREVIEW PANEL -->
-
+      <!-- PREVIEW -->
       <main class="preview">
         <div id="qrCanvas"></div>
       </main>
